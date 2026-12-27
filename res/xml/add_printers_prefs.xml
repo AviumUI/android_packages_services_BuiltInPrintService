@@ -16,7 +16,8 @@
      limitations under the License.
 -->
 <PreferenceScreen
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <Preference
         android:key="add_by_ip"
@@ -25,10 +26,10 @@
         android:persistent="false"
         android:order="1" />
 
-    <SwitchPreference
+    <SwitchPreferenceCompat
         android:key="wifi_direct_printing"
         android:title="@string/wifi_direct_printing"
-        android:iconSpaceReserved="true"
+        app:iconSpaceReserved="true"
         android:persistent="false"
         android:order="2" />
 

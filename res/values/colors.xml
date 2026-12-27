@@ -16,7 +16,5 @@
 -->
 
 <resources>
-    <!-- Ensure this color matches material_deep_teal_500 and accent_device_default_light
-         in frameworks/base/core/res/res/values -->
-    <color name="iconColor">#008577</color>
+    <color name="iconColor">@color/settingslib_materialColorPrimary</color>
 </resources>

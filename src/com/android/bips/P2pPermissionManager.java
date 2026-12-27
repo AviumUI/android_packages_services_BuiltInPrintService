@@ -181,7 +181,7 @@ public class P2pPermissionManager {
 
     private void explain(Activity activity, boolean rationale) {
         // User denied, but asked us to use P2P, so explain and redirect to settings
-        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Light_Dialog_Alert)
+        new AlertDialog.Builder(activity)
                 .setMessage(mContext.getString(R.string.wifi_direct_permission_rationale))
                 .setPositiveButton(R.string.fix, (dialog, which) -> {
                     if (rationale) {

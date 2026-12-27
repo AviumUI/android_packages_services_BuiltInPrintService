@@ -24,22 +24,24 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.os.Bundle;
 import android.os.IBinder;
-import android.preference.Preference;
-import android.preference.PreferenceCategory;
-import android.preference.PreferenceFragment;
-import android.preference.SwitchPreference;
 import android.util.Log;
+
+import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.bips.BuiltInPrintService;
 import com.android.bips.P2pPermissionManager;
 import com.android.bips.R;
 import com.android.bips.discovery.DiscoveredPrinter;
 import com.android.bips.p2p.P2pUtils;
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 /**
  * Presents a list of printers and the ability to add a new one
  */
-public class AddPrintersFragment extends PreferenceFragment implements ServiceConnection {
+public class AddPrintersFragment extends SettingsBasePreferenceFragment
+        implements ServiceConnection {
     private static final String TAG = AddPrintersFragment.class.getSimpleName();
     private static final boolean DEBUG = false;
 
@@ -54,29 +56,29 @@ public class AddPrintersFragment extends PreferenceFragment implements ServiceCo
     private PreferenceCategory mSavedPrintersCategory;
     private Preference mAddPrinterByIpPreference;
     private Preference mFindP2pPrintersPreference;
-    private SwitchPreference mP2pEnablePreference;
+    private SwitchPreferenceCompat mP2pEnablePreference;
     private BuiltInPrintService mPrintService;
     private P2pPermissionManager mP2pPermissionManager;
 
     @Override
-    public void onCreate(Bundle in) {
-        if (DEBUG) Log.d(TAG, "onCreate");
-        super.onCreate(in);
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        if (DEBUG) Log.d(TAG, "onCreatePreferences");
         addPreferencesFromResource(R.xml.add_printers_prefs);
         mAddPrinterByIpPreference = getPreferenceScreen().findPreference(KEY_ADD_BY_IP);
 
         mFindP2pPrintersPreference = getPreferenceScreen().findPreference(
                 KEY_FIND_WIFI_DIRECT);
         mFindP2pPrintersPreference.setOnPreferenceClickListener(preference -> {
-            getFragmentManager().beginTransaction()
-                    .replace(android.R.id.content, new FindP2pPrintersFragment())
+            getParentFragmentManager().beginTransaction()
+                    .replace(com.android.settingslib.collapsingtoolbar.R.id.content_frame,
+                            new FindP2pPrintersFragment())
                     .addToBackStack(null)
                     .commit();
             return true;
         });
-        mP2pEnablePreference = (SwitchPreference) getPreferenceScreen()
+        mP2pEnablePreference = getPreferenceScreen()
                 .findPreference(KEY_WIFI_DIRECT_PRINTING);
-        mSavedPrintersCategory = (PreferenceCategory) getPreferenceScreen()
+        mSavedPrintersCategory = getPreferenceScreen()
                 .findPreference(KEY_SAVED_PRINTERS);
     }
 

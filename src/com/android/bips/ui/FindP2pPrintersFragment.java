@@ -24,10 +24,10 @@ import android.net.Uri;
 import android.net.wifi.p2p.WifiP2pDevice;
 import android.os.Bundle;
 import android.os.IBinder;
-import android.preference.Preference;
-import android.preference.PreferenceCategory;
-import android.preference.PreferenceFragment;
 import android.util.Log;
+
+import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 
 import com.android.bips.BuiltInPrintService;
 import com.android.bips.R;
@@ -35,11 +35,13 @@ import com.android.bips.discovery.DiscoveredPrinter;
 import com.android.bips.discovery.P2pDiscovery;
 import com.android.bips.p2p.P2pMonitor;
 import com.android.bips.p2p.P2pPeerListener;
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 /**
  * Present a list of previously-saved printers, and allow them to be removed
  */
-public class FindP2pPrintersFragment extends PreferenceFragment implements ServiceConnection {
+public class FindP2pPrintersFragment extends SettingsBasePreferenceFragment
+        implements ServiceConnection {
     private static final String TAG = FindP2pPrintersFragment.class.getSimpleName();
     private static final boolean DEBUG = false;
 
@@ -50,10 +52,9 @@ public class FindP2pPrintersFragment extends PreferenceFragment implements Servi
     private PreferenceCategory mAvailableCategory;
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         addPreferencesFromResource(R.xml.find_p2p_prefs);
-        mAvailableCategory = (PreferenceCategory) getPreferenceScreen()
+        mAvailableCategory = getPreferenceScreen()
                 .findPreference(KEY_AVAILABLE);
     }
 

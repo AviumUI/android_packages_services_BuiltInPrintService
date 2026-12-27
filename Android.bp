@@ -26,6 +26,8 @@ android_app {
         "src/**/*.kt",
     ],
     static_libs: [
+        "SettingsLibCollapsingToolbarBaseActivity",
+        "SettingsLibSettingsTheme",
         "androidx.core_core",
         "bips_aconfig_flags_java_lib",
         "androidx.appcompat_appcompat",

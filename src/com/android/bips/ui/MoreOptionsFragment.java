@@ -27,7 +27,8 @@ import android.util.Log;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
-import androidx.preference.PreferenceFragmentCompat;
+
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import com.android.bips.R;
 
@@ -42,7 +43,7 @@ import java.util.Map;
 /**
  * A fragment allowing the user to review recommended print services and install or enable them.
  */
-public class MoreOptionsFragment extends PreferenceFragmentCompat implements
+public class MoreOptionsFragment extends SettingsBasePreferenceFragment implements
         PrintManager.PrintServiceRecommendationsChangeListener {
     private static final String TAG = MoreOptionsFragment.class.getSimpleName();
     private static final boolean DEBUG = false;

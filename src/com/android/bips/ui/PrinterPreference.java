@@ -17,7 +17,8 @@
 package com.android.bips.ui;
 
 import android.content.Context;
-import android.preference.Preference;
+
+import androidx.preference.Preference;
 
 import com.android.bips.BuiltInPrintService;
 import com.android.bips.R;
@@ -39,7 +40,6 @@ class PrinterPreference extends Preference {
 
     void updatePrinter(DiscoveredPrinter printer) {
         mPrinter = printer;
-        setLayoutResource(R.layout.printer_item);
         if (mAdding) {
             setTitle(getContext().getString(R.string.add_named, printer.name));
         } else {

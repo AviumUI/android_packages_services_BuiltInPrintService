@@ -32,9 +32,10 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
-import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
+
+import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 
 import com.android.bips.BuiltInPrintService;
 import com.android.bips.R;
@@ -52,7 +53,7 @@ import java.util.concurrent.Executors;
 /**
  * Launched by system in response to a "More Options" request while tracking a printer.
  */
-public class MoreOptionsActivity extends FragmentActivity implements ServiceConnection,
+public class MoreOptionsActivity extends CollapsingToolbarBaseActivity implements ServiceConnection,
         Discovery.Listener {
     private static final String TAG = MoreOptionsActivity.class.getSimpleName();
 
@@ -121,14 +122,17 @@ public class MoreOptionsActivity extends FragmentActivity implements ServiceConn
                 });
         setTitle(R.string.information);
 
-        ViewUtil.setWindowInsetsListener(getWindow().getDecorView(), this);
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case android.R.id.home:
-                finish();
+                if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+                    getSupportFragmentManager().popBackStack();
+                } else {
+                    finish();
+                }
                 return true;
         }
         return super.onOptionsItemSelected(item);
